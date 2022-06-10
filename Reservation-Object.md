@@ -4,7 +4,6 @@ This is an object that is created when a pass is booked. This object is used to 
 The object is as follows:
 
 {
-
     pk: reservations::{orcs id}::{facility name}
     sk: 20220609 (the date but in year month day form. This is a number so we can do maths on it)
     capacities: {
