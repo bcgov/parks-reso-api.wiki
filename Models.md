@@ -5,7 +5,7 @@ The object is as follows:
 
 ```
 {
-    pk: reservations::{orcs id}::{facility name}
+    pk: reservations::{park name}::{facility name}
     sk: 20220609 (the date but in year month day form. This is a number so we can do maths on it)
     capacities: {
         "AM":{
@@ -35,3 +35,5 @@ The object is as follows:
 "capacity" represents the base capacity that is found on the facility object. This attribute is to be used in conjunction with modifier.
 
 ie. capacity: 123 with modifier: 20 means that the specific timeslot has 153 capacity for the given day.
+
+TODO: We need to change park name in the PK to use orcs instead.
