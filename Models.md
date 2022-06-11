@@ -36,5 +36,5 @@ The object is as follows:
 
 ie. capacity: 123 with modifier: 20 means that the specific timeslot has 153 capacity for the given day.
 
-TODO: We need to change park name in the PK to use orcs instead.
-TODO: update reservationsObject.capacities[type].modifier when we implement modifiers.
+- TODO: We need to change park name in the PK to use orcs instead.
+- TODO: update reservationsObject.capacities[type].modifier when we implement modifiers.
