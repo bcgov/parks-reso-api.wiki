@@ -6,7 +6,7 @@ The object is as follows:
 ```
 {
     pk: reservations::{park name}::{facility name}
-    sk: 20220609 (the date but in year month day form. This is a number so we can do maths on it)
+    sk: 2022-06-09
     capacities: {
         "AM":{
             "capacity": 123,
