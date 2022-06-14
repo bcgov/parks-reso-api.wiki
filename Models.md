@@ -11,22 +11,22 @@ The object is as follows:
         "AM":{
             "capacity": 123,
             "modifier": 20,
-            "passes": 50
+            "allocated": 50
         },
         "PM":{
             "capacity": 123,
             "modifier": 20,
-            "passes": 50
+            "allocated": 50
         },
         "DAY":{
             "capacity": 123,
             "modifier": -20,
-            "passes": 50
+            "allocated": 50
         },
         "FUTURE_TIMESLOT":{
             "capacity": 123,
             "modifier": -20,
-            "passes": 50
+            "allocated": 50
         }
     }
 }
@@ -37,4 +37,3 @@ The object is as follows:
 ie. capacity: 123 with modifier: 20 means that the specific timeslot has 153 capacity for the given day.
 
 - TODO: We need to change park name in the PK to use orcs instead.
-- TODO: update reservationsObject.capacities[type].modifier when we implement modifiers.
