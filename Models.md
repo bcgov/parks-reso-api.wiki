@@ -9,26 +9,27 @@ The object is as follows:
     sk: 2022-06-09
     capacities: {
         "AM":{
-            "capacity": 123,
-            "modifier": 20,
+            "baseCapacity": 123,
+            "capacityModifier": 20,
+            "calculatedCapacity": 143
             "allocated": 50
         },
         "PM":{
-            "capacity": 123,
-            "modifier": 20,
-            "totalCapacity: 143",
+            "baseCapacity": 123,
+            "capacityModifier": 20,
+            "calculatedCapacity: 143",
             "allocated": 50
         },
         "DAY":{
-            "capacity": 123,
-            "modifier": -20,
-            "totalCapacity: 103",
+            "c": 123,
+            "capacityModifier": -20,
+            "calculatedCapacity: 103",
             "allocated": 50
         },
         "FUTURE_TIMESLOT":{
-            "capacity": 123,
-            "modifier": -20,
-            "totalCapacity: 103",
+            "baseCapacity": 123,
+            "capacityModifier": -20,
+            "calculatedCapacity: 103",
             "allocated": 50
         }
     }
