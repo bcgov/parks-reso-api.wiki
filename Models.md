@@ -21,7 +21,7 @@ The object is as follows:
             "allocated": 50
         },
         "DAY":{
-            "c": 123,
+            "baseCapacity": 123,
             "capacityModifier": -20,
             "calculatedCapacity: 103",
             "allocated": 50
