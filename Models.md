@@ -16,16 +16,19 @@ The object is as follows:
         "PM":{
             "capacity": 123,
             "modifier": 20,
+            "totalCapacity: 143",
             "allocated": 50
         },
         "DAY":{
             "capacity": 123,
             "modifier": -20,
+            "totalCapacity: 103",
             "allocated": 50
         },
         "FUTURE_TIMESLOT":{
             "capacity": 123,
             "modifier": -20,
+            "totalCapacity: 103",
             "allocated": 50
         }
     }
