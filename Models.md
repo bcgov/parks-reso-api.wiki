@@ -11,25 +11,21 @@ The object is as follows:
         "AM":{
             "baseCapacity": 123,
             "capacityModifier": 20,
-            "calculatedCapacity": 143
             "availablePasses": 143
         },
         "PM":{
             "baseCapacity": 123,
             "capacityModifier": 20,
-            "calculatedCapacity: 143",
             "availablePasses": 50
         },
         "DAY":{
             "baseCapacity": 123,
             "capacityModifier": -20,
-            "calculatedCapacity: 103",
             "availablePasses": 75
         },
         "FUTURE_TIMESLOT":{
             "baseCapacity": 123,
             "capacityModifier": -20,
-            "calculatedCapacity: 103",
             "availablePasses": 10
         }
     }
