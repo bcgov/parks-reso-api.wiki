@@ -32,8 +32,10 @@ The object is as follows:
 }
 ```
 
-"capacity" represents the base capacity that is found on the facility object. This attribute is to be used in conjunction with modifier.
+"baseCapacity" represents the base capacity that is found on the facility object. This attribute is to be used in conjunction with modifier.
 
 ie. capacity: 123 with modifier: 20 means that the specific timeslot has 153 capacity for the given day.
+
+"availablePasses" is a pool of passes that are available. As passes are booked, this number is decremented until the count hits 0. Then all passes are rejected.
 
 - TODO: We need to change park name in the PK to use orcs instead.
