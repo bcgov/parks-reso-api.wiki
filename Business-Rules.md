@@ -52,6 +52,38 @@ If someone updated the facility to have AM base capacity as 120, the reservation
 We should be free to increase passes without any problems. Issues arise when decreasing capacity.
 
 ### Decrease base capacity
+When decreasing capacities, we have a chance to set our base capacity under the number of passes already distributed. There are specific business rules to account for this.
 
+Consider the following reservation object:
+```
+{
+    pk: reservations::{park name}::{facility name}
+    sk: 2022-06-09
+    capacities: {
+        "AM":{
+            "baseCapacity": 100,
+            "capacityModifier": 0,
+            "availablePasses": 0
+        }
+    }
+}
+```
+If one were to lower base capacity for AM, the reservation object would look as follows:
+```
+{
+    pk: reservations::{park name}::{facility name}
+    sk: 2022-06-09
+    capacities: {
+        "AM":{
+            "baseCapacity": 80,
+            "capacityModifier": 0,
+            "availablePasses": -20
+        }
+    }
+}
+```
+This action is allowed, however, to account for this change there are two things that must happen:
+
+1. The last 20 pass
 
 ## Modifiers (TODO)
