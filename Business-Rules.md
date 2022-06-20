@@ -17,6 +17,7 @@ bookingTimes: {
 ```
 "AM" and "PM" dictates the type of passes you can book. "max" is the base capacity set for the given pass type.
 
+### Increase base capacity
 Upon an edit that increases the base capacity, all reservation objects in the future are retrieved. We then iterate through and increase available passes by the increased difference.
 
 For example:
@@ -48,5 +49,9 @@ If someone updated the facility to have AM base capacity as 120, the reservation
     }
 }
 ```
+We should be free to increase passes without any problems. Issues arise when decreasing capacity.
+
+### Decrease base capacity
+
 
 ## Modifiers (TODO)
