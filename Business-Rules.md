@@ -2,7 +2,7 @@
 There are two attributes associated with facilities that can be used to lower capacity: base capacity and modifiers.
 
 ## Base Capacity
-Base capacity dictates the capacity for a facility for the current day and all days in the future. If one were to change this value, all reservation objects (https://github.com/bcgov/parks-reso-api/wiki/Models) will be be updated accordingly.
+Base capacity dictates the capacity for a facility for the current day and all days in the future. If one were to change this value, all reservation objects (https://github.com/bcgov/parks-reso-api/wiki/Models#reservations-object) will be be updated accordingly.
 
 The following is an example of how facility stores its base capacity:
 ```
