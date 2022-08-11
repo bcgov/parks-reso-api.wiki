@@ -90,4 +90,60 @@ To account for the remainder, two things that must happen:
 
 Also, there is a chance that the last few passes to set to "overbooked" is part of a group. In this case, the whole group will be cancelled. The implication of this is that by cancelling those passes, could open spots up for others to book.
 
+#### Overbooked state
+When a pass is determined to be overbooked, the pass has a boolean attributed named isOverbooked. This is set to true. Passes that are overbooked retain the same state as when they were not overbooked. This allows us to pull these passes back out of overbooked if needed. This logic exists in the code.
+
+Consider the following reservation object:
+
+```
+{
+    pk: reservations::{park name}::{facility name}
+    sk: 2022-06-09
+    capacities: {
+        "AM":{
+            "baseCapacity": 2,
+            "capacityModifier": 0,
+            "availablePasses": 0
+        }
+    }
+}
+```
+
+If we were to decrease the base capacity by one, the object will look as follows:
+
+```
+{
+    pk: reservations::{park name}::{facility name}
+    sk: 2022-06-09
+    capacities: {
+        "AM":{
+            "baseCapacity": 1,
+            "capacityModifier": 0,
+            "availablePasses": 0 (-1)
+        }
+    }
+}
+```
+
+This transaction has a remainder of 1. This means enough passes must be removed to satisfy the remainder. In this example, let's assume one pass was set into overbooked.
+
+If a park operator were to set it's capacity to three for example, the overbooked passes have priority and will be set back into a normal state. The resulting object will be as follows:
+
+
+```
+{
+    pk: reservations::{park name}::{facility name}
+    sk: 2022-06-09
+    capacities: {
+        "AM":{
+            "baseCapacity": 3,
+            "capacityModifier": 0,
+            "availablePasses": 1
+        }
+    }
+}
+```
+
+
+
 ## Modifiers (TODO)
