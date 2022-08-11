@@ -144,7 +144,66 @@ If a park operator were to set it's capacity to three for example, the overbooke
 }
 ```
 
+##Diagram
 ![capacity-modifiers drawio](https://user-images.githubusercontent.com/51633/184211743-b0dab824-7ae0-4277-ba5b-4d3f36091714.svg)
 
+##Formulas
+a = availability
+c = capacity
+p = number of passes booked (not overbooked)
+f(p) = Overbooked passes handling function that depends on whether capacity is increasing or decreasing.
+w = number of passes reinstated from overbooked (reduction in availability).
+r = remainder (excess availability)
 
-## Modifiers (TODO)
+da = a1 - a0 = change in availability
+dc = c1 - c0 = change in capacity
+dp = p1 - p0 = change in number of passes booked
+
+(0 denotes 'before change', 1 denotes 'after change')
+
+We will know a0 and c0 from the reso object, and c1 from the new capacity. Remainder r  and number of reinstated passes w are dependent on passes in the system and are calculated independently.The rest can be calculated using known values. We are ultimately looking for a1 (availability after).
+
+p0 = c0 - a0
+number of passes booked is equal to the capacity minus the availability.
+
+if (p0 - c1 >= 0) { f(x) = p0 - c1 + r } (capacity is decreasing)
+Number of overbooked passes is the difference between the original number of booked passes and the new capacity level (plus any calculated remainder). 
+We calculate r in this case. We must overbook all passes within a registration at once, or not at all. If overbooked state requires any portion of a registration to be overbooked, we overbook all passes and then calculate how many excess passes were overbooked to reach the capacity target. This excess is r.
+
+else f(p) = -w (r = 0) (capacity is increasing)
+Otherwise, number of overbooked passes is negative (we are bringing passes out of overbooked state) and f(p) is set to -w. 
+We calculate w in this case. We must query the database and get a count of how many passes are in the overbooked state. 
+
+dp = -f(p)
+Change in number of passes (if any) is equal to the number of passes overbooked/reinstated. 
+
+da = dc - dp 
+change in availability is equal to the change in capacity minus the change in passes booked.
+
+Therefore,
+da = dc + f(p)
+a1 - a0 = c1 - c0 + f(p)
+
+
+a1 = a0 + c1 - c0 + f(p)
+Since f(p) is nonlinear, this whole formula is nonlinear, meaning it does not follow the same pattern for all cases.
+
+if p0 - c1 >= 0, the formula is:
+a1 = a0 + c1 - c0 + (p0 - c1 + r) 
+a1 = a0 - c0 + c0 - a0 + r 
+a1 = r
+
+if p0 - c1 < 0, the formula is:
+a1 = a0 + c1 - c0 + (-w)
+a1 = a0 + c1 - c0 - w
+
+However, if all values are set before evaluating, a1 = a0 + c1 - c0 + f(p) will work for all cases.
+
+In these cases, capacity c is the total capacity, which is equal to the base capacity if no modifiers are present. However, with modifiers, total capacity c includes any modifiers added to the base capacity. With modifiers, we don’t immediately know c given a reservation object unless we do a little math:
+
+b = base capacity,
+m = modifier
+c = b + m
+
+The formula with modifiers in terms of values provided by reservation objects then becomes:
+ a1 = a0 + b1 - b0 + m1 - m0 + f(p) === a1 = a0 + c1 - c0 + f(p) 
