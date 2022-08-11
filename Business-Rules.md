@@ -83,7 +83,7 @@ If one were to lower base capacity for AM, the reservation object would look as 
 }
 ```
 A negative available pass count will not happen. If the availablePasses attribute is determined to go into the negatives, the value will remain 0.
-To account for this change there are two things that must happen:
+To account for the remainder, two things that must happen:
 
 1. The most recent 20 passes must be put into an "overbooked" state (set by the park operators)
 2. These passes are then must be retrieved and manually set to cancelled.
