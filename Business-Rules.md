@@ -147,7 +147,7 @@ If a park operator were to set it's capacity to three for example, the overbooke
 ## Diagram
 ![capacity-modifiers drawio](https://user-images.githubusercontent.com/51633/184211743-b0dab824-7ae0-4277-ba5b-4d3f36091714.svg)
 
-##Formulas
+## Formulas
 a = availability
 c = capacity
 p = number of passes booked (not overbooked)
