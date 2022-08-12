@@ -185,7 +185,7 @@ The following image is an illustration of the decision tree that encapsulates ca
 
 ![capacity-modifiers drawio](https://user-images.githubusercontent.com/51633/184211743-b0dab824-7ae0-4277-ba5b-4d3f36091714.svg)
 
-## Formulas
+## Capacity logic formula
 
 The following is the formula referenced in the figure found in the decision tree section:
 
