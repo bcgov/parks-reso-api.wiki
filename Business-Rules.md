@@ -144,10 +144,51 @@ If a park operator were to set it's capacity to three for example, the overbooke
 }
 ```
 
-## Diagram
+## Modifiers
+
+A modifier is one-off capacity change for a single day. Modifiers share the same capacity logic as base capacity changes except they only effect a single day at a time. When setting a modifier, we use the capacityModifier attribute found on the reservation object. Assume the following reservation object: 
+
+```
+{
+    pk: reservations::{park name}::{facility name}
+    sk: 2022-06-09
+    capacities: {
+        "AM":{
+            "baseCapacity": 100,
+            "capacityModifier": 0,
+            "availablePasses": 100
+        }
+    }
+}
+```
+
+If one were to add a +50 modifier to 2022-06-09 the object would be set as follows:
+
+```
+{
+    pk: reservations::{park name}::{facility name}
+    sk: 2022-06-09
+    capacities: {
+        "AM":{
+            "baseCapacity": 100,
+            "capacityModifier": 50,
+            "availablePasses": 150
+        }
+    }
+}
+```
+
+As seen, 50 passes have been added to availablePasses. You are also able to apply negative modifiers.
+
+## Decision Tree
+The following image is an illustration of the decision tree that encapsulates capacity logic:
+
 ![capacity-modifiers drawio](https://user-images.githubusercontent.com/51633/184211743-b0dab824-7ae0-4277-ba5b-4d3f36091714.svg)
 
 ## Formulas
+
+The following is the formula referenced in the figure found in the decision tree section:
+
 a = availability
 c = capacity
 p = number of passes booked (not overbooked)
@@ -161,7 +202,7 @@ dp = p1 - p0 = change in number of passes booked
 
 (0 denotes 'before change', 1 denotes 'after change')
 
-We will know a0 and c0 from the reso object, and c1 from the new capacity. Remainder r  and number of reinstated passes w are dependent on passes in the system and are calculated independently.The rest can be calculated using known values. We are ultimately looking for a1 (availability after).
+We will know a0 and c0 from the reso object, and c1 from the new capacity. Remainder r  and number of reinstated passes w are dependent on passes in the system and are calculated independently. The rest can be calculated using known values. We are ultimately looking for a1 (availability after).
 
 p0 = c0 - a0
 number of passes booked is equal to the capacity minus the availability.
